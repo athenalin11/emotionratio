@@ -1,4 +1,4 @@
-# 📘 LIWC Mini
+# 📘 LIWC Nano
 
 _A one-line description of your project._
 
