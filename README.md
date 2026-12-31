@@ -2,22 +2,30 @@
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=20345535&assignment_repo_type=AssignmentRepo)
 # 📘 LIWC Nano
 
-_A one-line description of your project._
-
+_文本情緒比例辨識工具
 ---
 
 ## 🚀 Overview
-You can describe your project here.  
-Explain what it does, why it’s useful, and who it’s for.
+LIWC Nano is a lightweight text analysis tool that identifies emotional words 
+and calculates the ratio of positive and negative emotions in any text.  
 
 ---
 
 ## 🛠️ Features
-- Feature 1
-- Feature 2
-- Feature 3
+- Detects positive and negative emotion words
+- Calculates emotion ratios and percentages
+- Supports both short texts (sentences) and long documents
 
 ---
 
 ## 📦 Environment
-Python 3.12.2
+Python 3.13.5
+
+---
+
+## 🌐 Web App
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+Deploy for free on [Streamlit Community Cloud](https://streamlit.io/cloud): push this repo to GitHub, choose `app.py` as the entry point, and put the resulting link in your portfolio.

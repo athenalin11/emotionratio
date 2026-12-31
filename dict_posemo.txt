@@ -1,5 +1,5 @@
 accept
-accepta*
+accept*
 accepted
 accepting
 accepts
