@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIWC Nano · Emotion Ratio</title>
+<style>
+  :root { --pos:#b7f0c1; --neg:#f8b4b4; --bg:#f7f8fa; --ink:#1f2937; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { margin: 0 0 4px; }
+  .sub { color:#6b7280; margin:0 0 20px; }
+  textarea { width:100%; height:150px; padding:12px; font:inherit; border:1px solid #d1d5db; border-radius:10px; resize:vertical; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  button { padding:8px 12px; border:1px solid #d1d5db; background:#fff; border-radius:8px; cursor:pointer; font:inherit; }
+  button:hover { background:#eef2f7; }
+  .cards { display:grid; grid-template-columns: repeat(3,1fr); gap:10px; margin:16px 0; }
+  .card { background:#fff; border-radius:10px; padding:12px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .card b { display:block; font-size:1.6rem; }
+  .card small { color:#6b7280; }
+  .bar { height:22px; background:#e5e7eb; border-radius:11px; overflow:hidden; display:flex; margin:6px 0 14px; }
+  .bar span { height:100%; transition: width .3s; }
+  #out { background:#fff; padding:14px; border-radius:10px; line-height:1.7; white-space:pre-wrap; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  mark.pos { background:var(--pos); border-radius:3px; padding:0 2px; }
+  mark.neg { background:var(--neg); border-radius:3px; padding:0 2px; }
+  footer { color:#9ca3af; font-size:.85rem; margin-top:20px; }
+  @media (max-width:520px){ .cards{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<main>
+  <h1>📘 LIWC Nano</h1>
+  <p class="sub">Paste English text to detect positive / negative emotion words and their ratios.</p>
+
+  <textarea id="text" placeholder="Enter text..."></textarea>
+  <div class="row">
+    <button data-ex="Today I feel so grateful and full of energy. The morning sun was warm and bright, and it instantly lifted my mood. Spending time with friends filled me with joy and comfort.">Example: Positive</button>
+    <button data-ex="I felt frustrated and anxious all day. The gloomy weather made me sad, and I was disappointed and angry about the problems at work.">Example: Negative</button>
+    <button data-ex="There was happiness and excitement, but also harsh words. In the end, acceptance brought calm and peace.">Example: Mixed</button>
+    <button id="dl">Download result</button>
+  </div>
+
+  <div class="cards">
+    <div class="card"><small>Total words</small><b id="total">0</b></div>
+    <div class="card"><small>Positive</small><b id="pos">0%</b><small id="posn"></small></div>
+    <div class="card"><small>Negative</small><b id="neg">0%</b><small id="negn"></small></div>
+  </div>
+  <div class="bar"><span id="bp" style="background:#34d399"></span><span id="bn" style="background:#f87171"></span></div>
+
+  <div id="out"></div>
+  <p id="detected"></p>
+  <footer>Dictionary-based method inspired by LIWC. Entries ending with * match word prefixes; others match exact words.</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let dict = null, lastReport = "";
+
+function parse(txt) {
+  const roots = [], full = new Set();
+  txt.split(/\r?\n/).forEach(l => {
+    const w = l.trim().toLowerCase();
+    if (!w) return;
+    w.endsWith("*") ? roots.push(w.slice(0, -1)) : full.add(w);
+  });
+  return { roots, full };
+}
+const match = (w, d) => d.full.has(w) || d.roots.some(r => w.startsWith(r));
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function analyze() {
+  if (!dict) return;
+  const text = $("text").value;
+  const pos = [], neg = []; let total = 0, html = "";
+  for (const tok of text.match(/[A-Za-z']+|[^A-Za-z']+/g) || []) {
+    if (!/^[A-Za-z']/.test(tok)) { html += esc(tok); continue; }
+    const w = tok.toLowerCase().replace(/^'+|'+$/g, "");
+    total++;
+    if (match(w, dict.pos)) { pos.push(w); html += `<mark class="pos">${esc(tok)}</mark>`; }
+    else if (match(w, dict.neg)) { neg.push(w); html += `<mark class="neg">${esc(tok)}</mark>`; }
+    else html += esc(tok);
+  }
+  const pr = total ? pos.length / total : 0, nr = total ? neg.length / total : 0;
+  $("total").textContent = total;
+  $("pos").textContent = (pr * 100).toFixed(1) + "%";
+  $("neg").textContent = (nr * 100).toFixed(1) + "%";
+  $("posn").textContent = pos.length + " words";
+  $("negn").textContent = neg.length + " words";
+  $("bp").style.width = pr * 100 + "%";
+  $("bn").style.width = nr * 100 + "%";
+  $("out").innerHTML = html || "<span style='color:#9ca3af'>Type some text above…</span>";
+  $("detected").innerHTML = `<b>Positive:</b> ${esc(pos.join(", ") || "—")}<br><b>Negative:</b> ${esc(neg.join(", ") || "—")}`;
+  lastReport = `Total words: ${total}\nPositive: ${pos.length} (${(pr*100).toFixed(2)}%) [${pos.join(", ")}]\nNegative: ${neg.length} (${(nr*100).toFixed(2)}%) [${neg.join(", ")}]\n`;
+}
+
+$("text").addEventListener("input", analyze);
+document.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => { $("text").value = b.dataset.ex; analyze(); });
+$("dl").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lastReport], { type: "text/plain" }));
+  a.download = "result.txt"; a.click();
+};
+
+Promise.all(["dict_posemo.txt", "dict_negemo.txt"].map(f => fetch(f).then(r => r.text())))
+  .then(([p, n]) => { dict = { pos: parse(p), neg: parse(n) }; $("text").value = document.querySelector("[data-ex]:nth-of-type(3)").dataset.ex; analyze(); })
+  .catch(() => { $("out").textContent = "Failed to load dictionaries. Serve this folder over http (e.g. GitHub Pages)."; });
+</script>
+</body>
+</html>

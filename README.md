@@ -23,9 +23,18 @@ Python 3.13.5
 
 ---
 
-## 🌐 Web App
+## 🌐 Web App (static, GitHub Pages)
+`index.html` is a pure HTML/JS page (no backend). It loads `dict_posemo.txt` and `dict_negemo.txt` in the browser.
+
+Run locally:
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
-Deploy for free on [Streamlit Community Cloud](https://streamlit.io/cloud): push this repo to GitHub, choose `app.py` as the entry point, and put the resulting link in your portfolio.
+
+Embed in your own site:
+```html
+<iframe src="https://athenalin11.github.io/emotionratio/" width="100%" height="760" style="border:0"></iframe>
+```
+
+(An optional Streamlit version is in `app.py`: `pip install -r requirements.txt && streamlit run app.py`.)
