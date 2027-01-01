@@ -48,15 +48,16 @@
   .key mark { margin: 0 .3rem 0 .8rem; }
   .key mark:first-child { margin-left: 0; }
 
-  /* Workspace: left = Example + Text, right = Result */
-  .app { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap); padding: var(--gap) 0 2rem; align-items: start; }
-  .col { min-width: 0; }
-  .result { position: sticky; top: 1rem; }
+  /* Workspace: Result on the left, Text top-right, Example bottom-right, hairline dividers */
+  .app { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-areas: "result text" "result example"; column-gap: 0; padding: var(--gap) 0 2rem; align-items: start; }
+  .pane { min-width: 0; }
+  .result { grid-area: result; position: sticky; top: 1rem; padding-right: var(--gap); border-right: 1px solid var(--line); }
+  .text { grid-area: text; padding-left: var(--gap); padding-bottom: var(--gap); border-bottom: 1px solid var(--line); }
+  .example { grid-area: example; padding-left: var(--gap); padding-top: var(--gap); }
   .head { display: flex; align-items: baseline; gap: .7rem; margin: 0 0 .7rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
   .num { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--muted); }
   h2 { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; margin: 0; }
   .note { margin: 0 0 0 auto; font-size: .82rem; color: var(--muted); }
-  .block + .block { margin-top: var(--gap); }
 
   .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .7rem; }
   .sample { text-align: left; background: #fff; border: 1px solid var(--line); border-top-width: 4px; padding: .7rem .9rem; font: 400 .9rem/1.45 var(--sans); color: var(--ink); cursor: pointer; transition: background .3s; }
@@ -100,8 +101,10 @@
 
   /* Tablet and below: single column, natural order Example > Text > Result */
   @media (max-width: 1000px) {
-    .intro, .app { grid-template-columns: minmax(0, 1fr); }
-    .result { position: static; }
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "example" "text" "result"; row-gap: var(--gap); }
+    .result, .text, .example { padding: 0; border: 0; position: static; }
+    .text, .example { padding-bottom: var(--gap); border-bottom: 1px solid var(--line); }
     #out { max-height: none; }
   }
   @media (max-width: 600px) {
@@ -134,24 +137,7 @@
   </div>
 
   <div class="app">
-    <div class="col">
-      <section class="block">
-        <div class="head"><span class="num">1</span><h2>Example</h2><p class="note">Click a card to load it</p></div>
-        <div class="samples">
-          <button class="sample p" data-ex="Today I feel so grateful and full of energy. The morning sun was warm and bright, and it instantly lifted my mood. Spending time with friends filled me with joy and comfort."><b>Positive</b><span>Grateful, warm, joy, comfort</span></button>
-          <button class="sample n" data-ex="I felt frustrated and anxious all day. The gloomy weather made me sad, and I was disappointed and angry about the problems at work."><b>Negative</b><span>Frustrated, anxious, gloomy, angry</span></button>
-          <button class="sample m" data-ex="There was happiness and excitement, but also harsh words. In the end, acceptance brought calm and peace."><b>Mixed</b><span>Both kinds in one passage</span></button>
-        </div>
-      </section>
-
-      <section class="block">
-        <div class="head"><span class="num">2</span><h2>Text</h2><p class="note">Results update as you type</p></div>
-        <textarea id="text" placeholder="Type or paste English text here..."></textarea>
-      </section>
-    </div>
-
-    <div class="col result">
-      <section>
+    <section class="pane result">
         <div class="head"><span class="num">3</span><h2>Result</h2></div>
         <div class="figures">
           <div class="fig"><small>Words</small><b id="total">0</b><span>in total</span></div>
@@ -169,7 +155,20 @@
         </div>
         <button class="dl" id="dl">Download result as text file</button>
       </section>
-    </div>
+
+    <section class="pane text">
+        <div class="head"><span class="num">2</span><h2>Text</h2><p class="note">Results update as you type</p></div>
+        <textarea id="text" placeholder="Type or paste English text here..."></textarea>
+      </section>
+
+    <section class="pane example">
+        <div class="head"><span class="num">1</span><h2>Example</h2><p class="note">Click a card to load it</p></div>
+        <div class="samples">
+          <button class="sample p" data-ex="Today I feel so grateful and full of energy. The morning sun was warm and bright, and it instantly lifted my mood. Spending time with friends filled me with joy and comfort."><b>Positive</b><span>Grateful, warm, joy, comfort</span></button>
+          <button class="sample n" data-ex="I felt frustrated and anxious all day. The gloomy weather made me sad, and I was disappointed and angry about the problems at work."><b>Negative</b><span>Frustrated, anxious, gloomy, angry</span></button>
+          <button class="sample m" data-ex="There was happiness and excitement, but also harsh words. In the end, acceptance brought calm and peace."><b>Mixed</b><span>Both kinds in one passage</span></button>
+        </div>
+      </section>
   </div>
 </main>
 
