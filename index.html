@@ -48,19 +48,17 @@
   .key mark { margin: 0 .3rem 0 .8rem; }
   .key mark:first-child { margin-left: 0; }
 
-  /* Workspace: Result on the left, Text top-right, Example bottom-right, hairline dividers */
-  .app { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-areas: "result text" "result example"; column-gap: 0; padding: var(--gap) 0 2rem; align-items: start; }
-  .pane { min-width: 0; }
-  .result { grid-area: result; position: sticky; top: 1rem; padding-right: var(--gap); border-right: 1px solid var(--line); }
-  .text { grid-area: text; padding-left: var(--gap); padding-bottom: var(--gap); border-bottom: 1px solid var(--line); }
-  .example { grid-area: example; padding-left: var(--gap); padding-top: var(--gap); }
-  .head { display: flex; align-items: baseline; gap: .7rem; margin: 0 0 .7rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  /* Workspace: three flat, full-width rows stacked top to bottom (Example, Text, Result) */
+  .app { padding: 0 0 1.2rem; }
+  .pane { min-width: 0; padding: clamp(10px, 1.3vw, 18px) 0; border-bottom: 1px solid var(--line); }
+  .pane:last-child { border-bottom: 0; }
+  .head { display: flex; align-items: baseline; gap: .7rem; margin: 0 0 .5rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
   .num { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--muted); }
   h2 { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; margin: 0; }
   .note { margin: 0 0 0 auto; font-size: .82rem; color: var(--muted); }
 
-  .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .7rem; }
-  .sample { text-align: left; background: #fff; border: 1px solid var(--line); border-top-width: 4px; padding: .7rem .9rem; font: 400 .9rem/1.45 var(--sans); color: var(--ink); cursor: pointer; transition: background .3s; }
+  .samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+  .sample { text-align: left; background: #fff; border: 1px solid var(--line); border-top-width: 4px; padding: .45rem .9rem; font: 400 .9rem/1.45 var(--sans); color: var(--ink); cursor: pointer; transition: background .3s; }
   .sample:hover { background: #F3F0E8; }
   .sample.p { border-top-color: var(--pos-ink); }
   .sample.n { border-top-color: var(--neg-ink); }
@@ -68,22 +66,22 @@
   .sample b { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.05rem; }
   .sample span { color: var(--muted); font-size: .85rem; }
 
-  textarea { width: 100%; height: clamp(11rem, 30vh, 20rem); padding: .9rem 1rem; font: 400 1.05rem/1.7 var(--serif); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 0; resize: vertical; outline: none; transition: border-color .4s; }
+  textarea { width: 100%; height: clamp(6rem, 14vh, 10rem); padding: .9rem 1rem; font: 400 1.05rem/1.7 var(--serif); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 0; resize: vertical; outline: none; transition: border-color .4s; }
   textarea:focus { border-color: var(--ink); }
 
   .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); background: #fff; }
-  .fig { padding: .7rem 1rem; border-right: 1px solid var(--line); }
+  .fig { padding: .45rem 1rem; border-right: 1px solid var(--line); }
   .fig:last-child { border-right: 0; }
   .fig small { display: block; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .fig b { display: block; font: 400 clamp(1.9rem, 2.6vw, 2.8rem)/1.2 var(--serif); }
+  .fig b { display: block; font: 400 clamp(1.5rem, 2vw, 2.1rem)/1.2 var(--serif); }
   .fig.p b { color: var(--pos-ink); }
   .fig.n b { color: var(--neg-ink); }
   .fig span { font-size: .85rem; color: var(--muted); }
   .bar { display: flex; height: 8px; background: var(--line); margin-top: .6rem; }
   .bar i { display: block; height: 100%; transition: width 1s ease; }
 
-  .sub { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 1.1rem 0 .4rem; }
-  #out { font-family: var(--serif); font-size: 1.1rem; line-height: 1.9; white-space: pre-wrap; background: #fff; border: 1px solid var(--line); padding: .9rem 1.1rem; min-height: 6rem; max-height: 34vh; overflow-y: auto; }
+  .sub { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: .6rem 0 .3rem; }
+  #out { font-family: var(--serif); font-size: 1.1rem; line-height: 1.9; white-space: pre-wrap; background: #fff; border: 1px solid var(--line); padding: .9rem 1.1rem; min-height: 3.2rem; max-height: 15vh; overflow-y: auto; }
   mark { padding: 1px 4px; color: inherit; }
   mark.pos { background: var(--pos); }
   mark.neg { background: var(--neg); }
@@ -93,22 +91,19 @@
   .list h3 { font: 600 .95rem var(--serif); margin: 0 0 .2rem; }
   .list.p h3 { color: var(--pos-ink); }
   .list.n h3 { color: var(--neg-ink); }
-  .list p { margin: 0; font-size: .92rem; max-height: 5.5rem; overflow-y: auto; }
+  .list p { margin: 0; font-size: .92rem; max-height: 3.6rem; overflow-y: auto; }
 
-  .dl { margin-top: .8rem; background: none; border: 0; border-bottom: 1px solid var(--ink); padding: 2px 0; font: 500 .88rem var(--sans); color: var(--ink); cursor: pointer; }
+  .dl { margin-top: .5rem; background: none; border: 0; border-bottom: 1px solid var(--ink); padding: 2px 0; font: 500 .88rem var(--sans); color: var(--ink); cursor: pointer; }
 
   footer { border-top: 1px solid var(--line); padding: 1rem 0 1.6rem; font-size: .8rem; color: var(--muted); }
 
-  /* Tablet and below: single column, natural order Example > Text > Result */
+  /* Tablet and below */
   @media (max-width: 1000px) {
     .intro { grid-template-columns: minmax(0, 1fr); }
-    .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "example" "text" "result"; row-gap: var(--gap); }
-    .result, .text, .example { padding: 0; border: 0; position: static; }
-    .text, .example { padding-bottom: var(--gap); border-bottom: 1px solid var(--line); }
     #out { max-height: none; }
   }
   @media (max-width: 600px) {
-    .steps, .figures, .lists { grid-template-columns: minmax(0, 1fr); }
+    .steps, .figures, .lists, .samples { grid-template-columns: minmax(0, 1fr); }
     .step, .fig { border-right: 0; border-bottom: 1px solid var(--line); }
     .step:last-child, .fig:last-child { border-bottom: 0; }
     .note { display: none; }
@@ -137,7 +132,21 @@
   </div>
 
   <div class="app">
-    <section class="pane result">
+    <section class="pane">
+        <div class="head"><span class="num">1</span><h2>Example</h2><p class="note">Click a card to load it</p></div>
+        <div class="samples">
+          <button class="sample p" data-ex="Today I feel so grateful and full of energy. The morning sun was warm and bright, and it instantly lifted my mood. Spending time with friends filled me with joy and comfort."><b>Positive</b><span>Grateful, warm, joy, comfort</span></button>
+          <button class="sample n" data-ex="I felt frustrated and anxious all day. The gloomy weather made me sad, and I was disappointed and angry about the problems at work."><b>Negative</b><span>Frustrated, anxious, gloomy, angry</span></button>
+          <button class="sample m" data-ex="There was happiness and excitement, but also harsh words. In the end, acceptance brought calm and peace."><b>Mixed</b><span>Both kinds in one passage</span></button>
+        </div>
+      </section>
+
+    <section class="pane">
+        <div class="head"><span class="num">2</span><h2>Text</h2><p class="note">Results update as you type</p></div>
+        <textarea id="text" placeholder="Type or paste English text here..."></textarea>
+      </section>
+
+    <section class="pane">
         <div class="head"><span class="num">3</span><h2>Result</h2></div>
         <div class="figures">
           <div class="fig"><small>Words</small><b id="total">0</b><span>in total</span></div>
@@ -154,20 +163,6 @@
           <div class="list n"><h3>Negative words found</h3><p id="nlist">None yet.</p></div>
         </div>
         <button class="dl" id="dl">Download result as text file</button>
-      </section>
-
-    <section class="pane text">
-        <div class="head"><span class="num">2</span><h2>Text</h2><p class="note">Results update as you type</p></div>
-        <textarea id="text" placeholder="Type or paste English text here..."></textarea>
-      </section>
-
-    <section class="pane example">
-        <div class="head"><span class="num">1</span><h2>Example</h2><p class="note">Click a card to load it</p></div>
-        <div class="samples">
-          <button class="sample p" data-ex="Today I feel so grateful and full of energy. The morning sun was warm and bright, and it instantly lifted my mood. Spending time with friends filled me with joy and comfort."><b>Positive</b><span>Grateful, warm, joy, comfort</span></button>
-          <button class="sample n" data-ex="I felt frustrated and anxious all day. The gloomy weather made me sad, and I was disappointed and angry about the problems at work."><b>Negative</b><span>Frustrated, anxious, gloomy, angry</span></button>
-          <button class="sample m" data-ex="There was happiness and excitement, but also harsh words. In the end, acceptance brought calm and peace."><b>Mixed</b><span>Both kinds in one passage</span></button>
-        </div>
       </section>
   </div>
 </main>
